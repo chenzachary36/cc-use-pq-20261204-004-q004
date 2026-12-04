@@ -1,6 +1,6 @@
 import { array, id, indexById, need, object, own, select, text } from './value.mjs';
 
-export const roles = ['intake', 'review', 'custody', 'request', 'approve', 'audit'];
+export const roles = ['intake', 'review', 'custody', 'request', 'approve', 'audit', 'emergency'];
 export const purposes = ['owner-inspection', 'repair-planning', 'public-notice'];
 export const access = ['public', 'resident', 'technical'];
 

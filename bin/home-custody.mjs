@@ -7,6 +7,7 @@ import { input, intake } from '../vault/input.mjs';
 import { view } from '../custody/inventory.mjs';
 import { authorize } from '../model/policy.mjs';
 import { comparePacket } from '../release/verification.mjs';
+import { compareEmergencyPacket, emergencyPacket } from '../release/emergency.mjs';
 import { bytesLimit } from '../vault/archive.mjs';
 import { id, need, timestamp } from '../model/value.mjs';
 import { download, requestOf } from '../release/workflow.mjs';
@@ -18,10 +19,12 @@ home-custody DB submit ACTOR AT REQUEST OPERATION.json
 home-custody DB query ACTOR AT QUERY.json
 home-custody DB history ACTOR AT POSITION QUERY.json
 home-custody DB packet ACTOR AT REQUEST
+home-custody DB emergency-packet ACTOR AT CREDENTIAL
 home-custody DB audit ACTOR
 home-custody DB rebuild ACTOR
 home-custody DB log ACTOR AFTER LIMIT
 home-custody DB check-packet ACTOR AT PACKET.json
+home-custody DB check-emergency-packet ACTOR AT EMERGENCY-PACKET.json
 home-custody DB archive ACTOR POSITION
 home-custody DB restore ACTOR ARCHIVE.json CHECKPOINT.json`;
 
@@ -84,6 +87,25 @@ function dispatch(db, command, actor, args) {
         const state = db.read();
         need(state && time >= state.time, 'view_time', '只能按当前台账复核移交包');
         return comparePacket(state, actor, packet, time);
+      });
+    }
+    case 'emergency-packet': {
+      arity(args, 2);
+      const time = timestamp(args[0]);
+      return db.transaction(() => {
+        const state = db.read();
+        need(state && time >= state.time, 'view_time', '只能按当前台账取出应急告知');
+        return emergencyPacket(state, actor, args[1]);
+      });
+    }
+    case 'check-emergency-packet': {
+      arity(args, 2);
+      const time = timestamp(args[0]);
+      const packet = input(args[1]);
+      return db.transaction(() => {
+        const state = db.read();
+        need(state && time >= state.time, 'view_time', '只能按当前台账复核应急告知包');
+        return compareEmergencyPacket(state, actor, packet, time);
       });
     }
     case 'archive':

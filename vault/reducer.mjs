@@ -5,10 +5,17 @@ import { plan } from '../model/policy.mjs';
 import { id, need, object, own, timestamp } from '../model/value.mjs';
 import { recordDelivery } from '../release/handover.mjs';
 import { approveExport, cancelExport, issue, requestExport } from '../release/workflow.mjs';
+import {
+  approveEmergency, claimEmergency, narrowEmergency, registerEmergency,
+  stopEmergencyCredential,
+} from '../release/emergency.mjs';
 
 const operations = {
   stage, review, quarantine, attest, inspect, 'release-hold': releaseHold,
   'request-export': requestExport, 'approve-export': approveExport, issue, 'record-delivery': recordDelivery, 'cancel-export': cancelExport,
+  'register-emergency': registerEmergency, 'approve-emergency': approveEmergency,
+  'claim-emergency': claimEmergency, 'narrow-emergency': narrowEmergency,
+  'stop-emergency-credential': stopEmergencyCredential,
 };
 
 export function apply(previous, entry) {
@@ -22,7 +29,7 @@ export function apply(previous, entry) {
     const policy = plan(raw.policy);
     need(own(policy.staff, actor)?.roles.includes('audit'),
       'initialize_actor', '初始化人须具有审计职责');
-    const state = { policy, time, versions: {}, active: {}, holds: {}, requests: {}, inspections: {}, transfers: {}, transferRefs: {} };
+    const state = { policy, time, versions: {}, active: {}, holds: {}, requests: {}, inspections: {}, transfers: {}, transferRefs: {}, emergencies: {}, emergencyCredentials: {} };
     return { state, answer: {
       state: 'initialized', authority: policy.authority, buildings: Object.keys(policy.buildings).length,
     } };

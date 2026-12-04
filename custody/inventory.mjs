@@ -7,6 +7,9 @@ import { compareRevisions, inspectionReport, reviewCoverage } from './evidence.m
 import { revisionImpact, unitCoverage } from './impact.mjs';
 import { openHolds } from './holds.mjs';
 import { requestOf, requestStatus } from '../release/workflow.mjs';
+import {
+  emergencyCredentialView, emergenciesView, emergencyView,
+} from '../release/emergency.mjs';
 
 function page(records, input) {
   const after = input.after === undefined ? '' : id(input.after, '游标');
@@ -72,6 +75,7 @@ export function view(state, actor, at, query) {
     'revision-impact': revisionImpact, 'unit-coverage': unitCoverage,
     'inspection-report': inspectionReport, 'review-coverage': reviewCoverage,
     handover, 'delivery-list': deliveryList, exposure, 'compare-revisions': compareRevisions,
+    emergency: emergencyView, emergencies: emergenciesView, 'emergency-credential': emergencyCredentialView,
   };
   const invoke = own(views, query.view);
   need(invoke, 'view', '未知查询类型');

@@ -1,7 +1,7 @@
 import { array, flag, id, need, number, object, select, text } from './value.mjs';
 
-const structures = ['foundation', 'facade', 'lift', 'waterproofing', 'drainage', 'common-area'];
-const resultCodes = ['passed', 'needs-review', 'restricted'];
+export const structures = ['foundation', 'facade', 'lift', 'waterproofing', 'drainage', 'common-area'];
+export const resultCodes = ['passed', 'needs-review', 'restricted'];
 const notices = ['review-scheduled', 'review-finished', 'repair-planned', 'repair-finished', 'access-limited'];
 const materials = ['concrete', 'steel', 'timber', 'masonry', 'mixed'];
 

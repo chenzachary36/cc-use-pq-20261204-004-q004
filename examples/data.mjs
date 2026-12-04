@@ -23,6 +23,9 @@ export function policy() {
       { id: 'requester', roles: ['request', 'approve'], buildings: both, purposes: [...purposes] },
       { id: 'approver', roles: ['approve'], buildings: both, purposes: [...purposes] },
       { id: 'north-public', roles: ['request'], buildings: ['alpha'], purposes: ['public-notice'] },
+      { id: 'duty-night', roles: ['emergency'], buildings: ['alpha'] },
+      { id: 'duty-day', roles: ['emergency'], buildings: ['alpha'] },
+      { id: 'duty-beta', roles: ['emergency'], buildings: ['beta'] },
     ],
   };
 }
